@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="90" viewBox="0 0 720 90">
+  <!-- Original vector artwork inspired by traditional C9 incandescent light strings. -->
+  <defs>
+    <linearGradient id="socket" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#091d15"/><stop offset=".25" stop-color="#36513c"/><stop offset=".6" stop-color="#1c3424"/><stop offset="1" stop-color="#06170e"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#1c1511" stop-opacity=".5"/><stop offset=".25" stop-color="#fffbe5" stop-opacity=".35"/><stop offset=".47" stop-color="#fff6d0" stop-opacity=".08"/><stop offset=".75" stop-color="#160e09" stop-opacity=".18"/><stop offset="1" stop-color="#fff2cb" stop-opacity=".27"/></linearGradient>
+    <radialGradient id="hot"><stop stop-color="#fffce4" stop-opacity=".93"/><stop offset=".38" stop-color="#fff2b4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3bf" stop-opacity="0"/></radialGradient>
+    <filter id="halo" x="-110%" y="-70%" width="320%" height="240%"><feGaussianBlur stdDeviation="5"/></filter>
+    <g id="lamp">
+      <ellipse cx="0" cy="23" rx="13" ry="18" fill="currentColor" opacity=".25" filter="url(#halo)"/>
+      <path d="M-4 8C-5 14-9 17-8 24-7 30-2 36 0 39 2 36 7 30 8 24 9 17 5 14 4 8Z" fill="currentColor" stroke="currentColor" stroke-opacity=".65" stroke-width=".55"/>
+      <path d="M-4 8C-5 14-9 17-8 24-7 30-2 36 0 39 2 36 7 30 8 24 9 17 5 14 4 8Z" fill="url(#glass)"/>
+      <ellipse cx="-.4" cy="24" rx="6.5" ry="10.5" fill="url(#hot)" opacity=".65"/>
+      <path d="m-2 12 .3 13m3.4-13-.3 13" stroke="#ffedb2" stroke-opacity=".5" stroke-width=".55"/>
+      <path d="m-2 25 1-2 1 3 1-3 1 2" fill="none" stroke="#fff7ca" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M-4 15q-4 7-1 12" fill="none" stroke="#fffbe9" stroke-width="1.05" stroke-linecap="round" opacity=".72"/>
+      <path d="M3 30 1 34" stroke="#fffae3" stroke-width=".55" stroke-linecap="round" opacity=".45"/>
+      <rect x="-5.5" y="-1" width="11" height="12" rx="2" fill="url(#socket)"/>
+      <path d="M-4 2H4M-4 5H4M-4 8H4" stroke="#071a10" stroke-width=".8" opacity=".9"/>
+      <path d="M-3 0V9" stroke="#8c9e75" stroke-opacity=".3" stroke-width=".8"/>
+    </g>
+  </defs>
+  <path d="M0 6Q180 58 360 6Q540 58 720 6" fill="none" stroke="#030c08" stroke-opacity=".45" stroke-width="4.5" transform="translate(0 1.5)"/>
+  <path d="M0 6Q180 58 360 6Q540 58 720 6" fill="none" stroke="#10271a" stroke-width="2.8"/>
+  <path d="M0 5.5Q180 57.5 360 5.5Q540 57.5 720 5.5" fill="none" stroke="#617653" stroke-opacity=".55" stroke-width=".65"/>
+  <use href="#lamp" transform="translate(30 14) rotate(-10)" color="#ffcf79"/>
+  <use href="#lamp" transform="translate(90 25.5) rotate(-6)" color="#e75847"/>
+  <use href="#lamp" transform="translate(150 31.3) rotate(-2)" color="#f7d893"/>
+  <use href="#lamp" transform="translate(210 31.3) rotate(3)" color="#75bb8b"/>
+  <use href="#lamp" transform="translate(270 25.5) rotate(7)" color="#ffd082"/>
+  <use href="#lamp" transform="translate(330 14) rotate(10)" color="#e75847"/>
+  <use href="#lamp" transform="translate(390 14) rotate(-10)" color="#f7d893"/>
+  <use href="#lamp" transform="translate(450 25.5) rotate(-6)" color="#75bb8b"/>
+  <use href="#lamp" transform="translate(510 31.3) rotate(-2)" color="#ffd082"/>
+  <use href="#lamp" transform="translate(570 31.3) rotate(3)" color="#e75847"/>
+  <use href="#lamp" transform="translate(630 25.5) rotate(7)" color="#f7d893"/>
+  <use href="#lamp" transform="translate(690 14) rotate(10)" color="#75bb8b"/>
+</svg>
