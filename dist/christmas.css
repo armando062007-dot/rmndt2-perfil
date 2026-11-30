@@ -1,0 +1,52 @@
+/* Seasonal layer: the original profile, music and persistent APIs remain intact. */
+.holiday{--bg:#603b47;--ink:#fff6e5;--muted:#d4dfd0;--deep:#17352c;--ring:#f2cf8b;background:var(--bg)}
+.holiday .stage{padding-top:104px;padding-bottom:112px}
+.holiday .profile{transform:none}
+.holiday .mascot-wrap{position:relative;isolation:isolate;width:100%}
+.holiday .mascot{position:relative;z-index:1;width:100%;filter:drop-shadow(0 10px 24px #031c22a3)}
+.mascot-halo{position:absolute;inset:6% -10% -1%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,#d4a45624 0%,#7abf9a12 45%,transparent 70%)}
+.holiday-hat{position:absolute;z-index:2;left:19%;top:-3%;width:59%;height:auto;stroke:none;transform:rotate(-14deg);filter:drop-shadow(0 3px 3px #061c1f55)}
+.mascot-star{position:absolute;z-index:2;left:0;top:29%;font-size:2rem;color:#f4cd82;text-shadow:0 0 20px #f5c77d66}
+.holiday .handle{font-size:.875rem;color:#b4c8bc;letter-spacing:.14em;margin-bottom:7px}
+.holiday h1{text-shadow:0 2px 20px #081b2266}
+.holiday .badges{background:#163b31c9;border-color:#d7ba7945;box-shadow:0 5px 16px #081b222b}
+.holiday .bio{color:#e3e9d9;line-height:1.55;margin-top:20px;max-width:34ch;font-size:clamp(16px,2vw,20px)}
+.holiday .social{gap:12px}
+.holiday .social a{position:relative;color:#f7e5be;border:1px solid #d8b36c40;background:#12362f73}
+.holiday .social a::after{content:"";position:absolute;right:-5px;top:-5px;width:21px;height:19px;background:url("holiday-holly.svg") center/contain no-repeat;pointer-events:none}
+.holiday .social a svg{width:27px;height:27px}
+.holiday .social a:hover{background:#8b2838;color:#fff6e5;border-color:#f2cf8b9e;box-shadow:0 0 18px #eacb8733}
+.holiday .social .wing{fill:#bccead;opacity:.55}
+.holiday .about-panel{position:relative;background:linear-gradient(145deg,#143e34ed,#102e29ed);border:1px solid #d9bd7e66;border-radius:24px;box-shadow:0 20px 70px #031b2161,inset 0 1px #fff2cf1a;backdrop-filter:blur(9px)}
+.holiday .about-panel::before{content:"";position:absolute;top:-4px;left:28px;right:28px;height:5px;border-radius:50%;background:linear-gradient(90deg,transparent,#f3f4dfd9 18%,#fff8e9 45%,#f3f4dfd9 83%,transparent);pointer-events:none}
+.holiday .about-panel h2{color:#fff0ce}
+.holiday .about-copy,.holiday .interests-intro{color:#d9e6d7}
+.holiday .about-copy strong{color:#fff0ce}
+.holiday .interests-card{background:#0d2e27b8;border-color:#bdc4a936;border-radius:15px;color:#d8e3d3;box-shadow:inset 0 1px #fff6e509}
+.holiday .interests-card:nth-child(2),.holiday .interests-card:nth-child(3){background:#50262b54;border-color:#c5898240}
+.holiday .interests-card h3{color:#fff0ce;font-size:1.05rem}
+.holiday .interests-card h3::before{content:"✦";display:inline-block;color:#d7b574;margin-right:8px;font-size:.9rem}
+.holiday .recommendations strong,.holiday .playing-game{color:#f1ce8c}
+.holiday .playing-game span,.holiday .interests-tags li{background:#1747378f;border-color:#b9c9ab50;color:#e9efda;font-size:.875rem}
+.holiday .section-dot::after{background:#d7bc826e;box-shadow:0 0 0 1px #0c2528}
+.holiday .section-dot[aria-current]::after{background:#f5d58e;box-shadow:0 0 12px #f5d58e5e}
+.holiday .scroll-hint{color:#e5dcbd;bottom:22px;font-size:.875rem}
+.holiday .controls button,.holiday .vote-group{background:#672735eb;border-color:#dcba7c6b;box-shadow:inset 0 1px #fff4d323,0 4px 15px #071c2452}
+.holiday .controls>button{position:relative}
+.holiday .controls>button::after{content:"";position:absolute;top:-5px;right:-3px;width:16px;height:15px;background:url("holiday-holly.svg") center/contain no-repeat;pointer-events:none}
+.holiday .controls button:hover{background:#843447;color:#fff0ce}
+.holiday .controls .vote-group .vote-count{background:transparent;box-shadow:none}
+.holiday .controls .vote-group .vote-count+.vote-count{border-left-color:#dcba7c55}
+.holiday .controls .vote-count:disabled:hover{background:transparent;color:inherit}
+.holiday .controls .vote-count[aria-pressed=true],.holiday .controls .vote-count[aria-pressed=true]:hover{background:#204c3b;color:#f9d489}
+.holiday #toast{bottom:78px;background:#173c30f5;border-color:#d6b9797d;color:#fff0d4;box-shadow:0 7px 25px #061a2359;font-size:.875rem;line-height:1.5;text-align:center}
+.holiday-garland{position:fixed;top:0;left:-2%;right:-2%;height:63px;z-index:3;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;background:repeating-linear-gradient(153deg,transparent 0 17px,#173c2de6 18px 28px,transparent 29px 43px),repeating-linear-gradient(27deg,#0b2a20f0 0 13px,#1c4d35f0 14px 23px,#113c2be6 24px 37px);border-bottom:2px solid #051f20;box-shadow:0 5px 18px #061d265e;clip-path:polygon(0 0,100% 0,100% 55%,96% 72%,91% 53%,87% 80%,82% 61%,77% 86%,72% 57%,67% 76%,62% 60%,57% 83%,52% 61%,47% 83%,42% 59%,37% 78%,32% 56%,27% 82%,22% 61%,17% 84%,12% 57%,7% 76%,2% 56%,0 72%)}
+.holiday-garland span{position:relative;top:21px;width:9px;height:16px;flex-shrink:0;background:#ffe6a5;border-radius:50% 50% 45% 45%;box-shadow:0 0 7px #ffe8ab,0 0 20px #ffd485b8;animation:christmas-glow 5s ease-in-out infinite alternate}
+.holiday-garland span:nth-child(3n){background:#d76367;box-shadow:0 0 7px #f4b0a5,0 0 19px #e8657080;animation-delay:-2s;top:14px}
+.holiday-garland span:nth-child(3n+2){background:#b5dfb9;box-shadow:0 0 7px #c5e6bd,0 0 20px #add6ac80;animation-delay:-4s;top:27px}
+.holiday-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.holiday-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff9ed;opacity:0;animation:snowfall var(--duration) var(--delay) linear infinite;will-change:transform}
+@keyframes snowfall{0%{transform:translate3d(0,-15px,0);opacity:0}8%,88%{opacity:var(--opacity)}100%{transform:translate3d(45px,105svh,0);opacity:0}}
+@keyframes christmas-glow{from{opacity:.72}to{opacity:1}}
+@media(max-width:610px){.holiday .stage{padding:85px 30px 116px}.holiday .profile{grid-template-columns:1fr;gap:8px}.holiday .mascot-wrap{width:clamp(145px,43vw,190px)}.holiday-edition{justify-content:center;font-size:.875rem;margin-bottom:16px}.holiday h1{font-size:3.5rem}.holiday .bio{margin:16px auto;max-width:28ch}.holiday .holiday-wish{margin-top:18px;font-size:.95rem}.holiday .social{gap:10px}.holiday .scroll-hint{bottom:70px}.holiday .about-panel{padding:25px 21px}.holiday .about-copy{font-size:1rem}.holiday-snow i:nth-child(n+15){display:none}.holiday-garland{height:53px}.holiday-garland span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{display:none}.holiday-garland span{animation:none}.holiday .about-panel{backdrop-filter:none}}

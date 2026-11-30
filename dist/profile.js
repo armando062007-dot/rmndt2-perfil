@@ -62,6 +62,24 @@ function typeBio() {
 
 typeBio();
 
+function setupHolidaySnow() {
+  const snow = document.querySelector('.holiday-snow');
+  if (!snow || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const flakes = document.createDocumentFragment();
+  for (let index = 0; index < 28; index++) {
+    const flake = document.createElement('i');
+    flake.style.setProperty('--x', `${(index * 37) % 100}%`);
+    flake.style.setProperty('--size', `${2 + index % 4}px`);
+    flake.style.setProperty('--duration', `${12 + index % 9}s`);
+    flake.style.setProperty('--delay', `-${index * 1.7}s`);
+    flake.style.setProperty('--opacity', String(.2 + (index % 4) * .1));
+    flakes.append(flake);
+  }
+  snow.replaceChildren(flakes);
+}
+
+setupHolidaySnow();
+
 function setupBackground() {
   const video = document.querySelector('#background-video');
   if (!video) return;
