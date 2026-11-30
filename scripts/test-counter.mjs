@@ -49,5 +49,7 @@ assert.equal((await worker.fetch(request('DELETE'), env)).status, 405);
 assert.equal((await worker.fetch(request('POST', { 'Content-Type': 'text/plain' }), env)).status, 415);
 assert.equal((await worker.fetch(request(), {})).status, 503);
 assert.equal(await (await worker.fetch(new Request('https://rmndt2.freeddns.org/musica-perfil.mp3'), env)).text(), 'existing asset');
+assert.equal((await worker.fetch(new Request('https://rmndt2.freeddns.org/nuruxion-holiday-icons.woff2'), env)).headers.get('Content-Type'), 'font/woff2');
+assert.equal((await worker.fetch(new Request('https://rmndt2.freeddns.org/nuruxion-holiday-icons.ttf'), env)).headers.get('Content-Type'), 'font/ttf');
 sqlite.close();
 console.log('Counter: shared total, duplicate reloads, cookies, bot filter, origin, errors, media passthrough: OK');

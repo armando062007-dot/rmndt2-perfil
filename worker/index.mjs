@@ -81,7 +81,15 @@ async function handleVotes(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!['/api/visits', '/api/votes'].includes(url.pathname)) return env.ASSETS.fetch(request);
+    if (!['/api/visits', '/api/votes'].includes(url.pathname)) {
+      const asset = await env.ASSETS.fetch(request);
+      const type = url.pathname === '/nuruxion-holiday-icons.woff2' ? 'font/woff2' : url.pathname === '/nuruxion-holiday-icons.ttf' ? 'font/ttf' : null;
+      if (!type || !asset.ok) return asset;
+      const headers = new Headers(asset.headers);
+      headers.set('Content-Type', type);
+      headers.set('X-Content-Type-Options', 'nosniff');
+      return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+    }
     if (!['GET', 'POST'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { ...responseHeaders, Allow: 'GET, POST' } });
     }
