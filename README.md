@@ -31,6 +31,12 @@ Esto no identifica personas ni dispositivos físicos con certeza. Borrar todo el
 
 ## Privacidad y publicación
 
+### Reinicios de conteos
+
+La configuración privada del alojamiento puede definir `COUNTER_EPOCH` con un nombre nuevo de ronda (letras, números y guiones). La nueva ronda comienza con cero visitas y cero votos positivos/negativos. Las identificaciones del navegador y las IP ya usadas pueden participar una vez en esa ronda, sin perder las reglas de deduplicación.
+
+No hay un endpoint público de reinicio. Los registros de rondas anteriores quedan fuera del conteo actual y no se borran de forma irreversible. Cambiar esta configuración requiere acceso administrativo al alojamiento. No se debe volver a usar un nombre de ronda anterior, salvo que se quiera recuperar expresamente ese conteo.
+
 ### Fuente de iconos navideños
 
 Los cuatro logros conservan los caracteres de laptop, balanza, dragón y destellos. Su aspecto navideño procede de una fuente local original con contornos vectoriales y tablas COLR/CPAL. Cada insignia es un único carácter, sin imágenes PNG/SVG, sin emojis superpuestos y sin fuentes descargadas desde servicios externos. Las fuentes emoji del dispositivo sirven de alternativa si no se carga la fuente personalizada.

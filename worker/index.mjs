@@ -2,6 +2,28 @@ const responseHeaders = { 'Cache-Control': 'no-store', 'Content-Type': 'applicat
 const cookieName = '__Host-rmndt2-visitor';
 const validVisitor = token => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token || '');
 
+// A new owner-managed epoch starts a fresh round without a public reset API or
+// destructive deletion. The same uniqueness guarantees apply inside each round.
+function counterEpoch(env) {
+  if (!env.COUNTER_EPOCH) return 'legacy';
+  if (!/^[a-zA-Z0-9-]{1,64}$/.test(env.COUNTER_EPOCH)) throw new Error('Invalid counter epoch');
+  return env.COUNTER_EPOCH;
+}
+
+const scopeKey = (hash, epoch) => epoch === 'legacy' ? hash : `${epoch}:${hash}`;
+
+function visitTotal(db, epoch) {
+  return epoch === 'legacy'
+    ? db.prepare('SELECT COUNT(*) AS total FROM profile_visitors WHERE length(visitor_hash) = 64')
+    : db.prepare('SELECT COUNT(*) AS total FROM profile_visitors WHERE visitor_hash GLOB ?').bind(`${epoch}:*`);
+}
+
+function voteTotals(db, epoch) {
+  return epoch === 'legacy'
+    ? db.prepare("SELECT COALESCE(SUM(choice = 'up'), 0) AS positive, COALESCE(SUM(choice = 'down'), 0) AS negative FROM profile_votes WHERE length(ip_hash) = 64")
+    : db.prepare("SELECT COALESCE(SUM(choice = 'up'), 0) AS positive, COALESCE(SUM(choice = 'down'), 0) AS negative FROM profile_votes WHERE ip_hash GLOB ?").bind(`${epoch}:*`);
+}
+
 function clientAddress(request) {
   // Cloudflare supplies this header; never trust X-Forwarded-For or a browser ID.
   const ip = (request.headers.get('CF-Connecting-IP') || '').trim();
@@ -51,8 +73,9 @@ async function readVoteBody(request) {
 async function handleVotes(request, env) {
   try {
     if (!env.DB) throw new Error('Unavailable');
+    const epoch = counterEpoch(env);
     const ip = clientAddress(request);
-    const key = ip ? await voteKey(env.DB, ip) : null;
+    const key = ip ? scopeKey(await voteKey(env.DB, ip), epoch) : null;
     let added = null;
     if (request.method === 'POST') {
       if (!key) return Response.json({ error: 'No se pudo comprobar tu conexión. Inténtalo más tarde.' }, { status: 503, headers: responseHeaders });
@@ -66,7 +89,7 @@ async function handleVotes(request, env) {
       added = result.meta.changes === 1;
     }
     const results = await env.DB.batch([
-      env.DB.prepare("SELECT COALESCE(SUM(choice = 'up'), 0) AS positive, COALESCE(SUM(choice = 'down'), 0) AS negative FROM profile_votes"),
+      voteTotals(env.DB, epoch),
       env.DB.prepare('SELECT choice FROM profile_votes WHERE ip_hash = ?').bind(key || ''),
     ]);
     const totals = results[0].results[0];
@@ -109,6 +132,7 @@ export default {
     if (url.pathname === '/api/votes') return handleVotes(request, env);
     try {
       if (!env.DB) throw new Error('Missing DB');
+      const epoch = counterEpoch(env);
       const headers = new Headers(responseHeaders);
       if (request.method === 'POST' && !/bot|crawler|spider|headless/i.test(request.headers.get('User-Agent') || '')) {
         const cookie = request.headers.get('Cookie') || '';
@@ -118,15 +142,15 @@ export default {
         const token = (validVisitor(saved) ? saved : validVisitor(client) ? client : crypto.randomUUID()).toLowerCase();
         headers.set('Set-Cookie', `${cookieName}=${token}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`);
         const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
-        const key = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+        const key = scopeKey(Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join(''), epoch);
         const results = await env.DB.batch([
           env.DB.prepare('INSERT OR IGNORE INTO profile_visitors (visitor_hash) VALUES (?)').bind(key),
-          env.DB.prepare('SELECT COUNT(*) AS total FROM profile_visitors'),
+          visitTotal(env.DB, epoch),
         ]);
         // This anonymous ID grants no access and is returned only to its own caller.
         return Response.json({ total: Number(results[1].results[0].total), visitorId: token }, { headers });
       }
-      const row = await env.DB.prepare('SELECT COUNT(*) AS total FROM profile_visitors').first();
+      const row = await visitTotal(env.DB, epoch).first();
       return Response.json({ total: Number(row.total) }, { headers });
     } catch {
       return Response.json({ error: 'Contador temporalmente no disponible' }, { status: 503, headers: responseHeaders });
