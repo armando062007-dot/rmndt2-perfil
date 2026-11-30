@@ -11,15 +11,8 @@
 .holiday h1{text-shadow:0 2px 20px #081b2266}
 .holiday .badges{background:#163b31c9;border-color:#d7ba7945;box-shadow:0 5px 16px #081b222b}
 .holiday .badges{gap:5px;padding:5px 9px;overflow:visible}
-/* Real Unicode emoji glyphs, layered as text. No emoji images, SVGs or remote fonts. */
-.holiday .badges .holiday-badge{position:relative;display:inline-grid;place-items:center;width:42px;height:41px;isolation:isolate;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji;line-height:1;vertical-align:middle;user-select:text}
-.holiday .badges .badge-base{display:block;font-size:29px;line-height:1;filter:drop-shadow(0 2px 2px #061c2340)}
-.holiday .badges .badge-accent{position:absolute;z-index:1;top:-1px;left:0;font-size:17px;line-height:1;pointer-events:none}
-.holiday .badges .badge-snow{position:absolute;z-index:2;top:14px;left:18px;font-size:11px;line-height:1;pointer-events:none}
-.holiday .badges .badge-law .badge-accent{top:-2px;left:14px;font-size:19px}
-.holiday .badges .badge-dragon .badge-accent{top:19px;left:18px;font-size:17px;transform:rotate(-12deg)}
-.holiday .badges .badge-spark .badge-accent{top:17px;left:23px;font-size:17px}
-.holiday .badges .badge-spark .badge-snow{top:2px;left:30px;font-size:11px}
+/* One native Christmas emoji per badge: no layers, images or external fonts. */
+.holiday .badges .holiday-badge{display:inline-grid;place-items:center;width:36px;height:37px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji;font-size:28px;line-height:1;vertical-align:middle;user-select:text}
 .holiday .bio{color:#e3e9d9;line-height:1.55;margin-top:20px;max-width:34ch;font-size:clamp(16px,2vw,20px)}
 .holiday .social{gap:12px}
 .holiday .social a{position:relative;color:#f7e5be;border:1px solid #d8b36c40;background:#12362f73}
