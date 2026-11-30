@@ -12,6 +12,11 @@ for (const file of ['background.mp4', 'musica-perfil.mp3', 'personaje-nuruxion.p
 assert.ok(!css.includes('repeating-linear-gradient'));
 assert.ok(!css.includes('clip-path:polygon'));
 assert.match(css, /christmas-lights-c9\.svg/);
+const badges = html.match(/<ul class="badges"[\s\S]*?<\/ul>/)?.[0];
+assert.ok(badges);
+assert.equal((badges.match(/class="holiday-badge /g) || []).length, 4);
+assert.ok(!/<img\b|<svg\b|<canvas\b|src=/i.test(badges));
+for (const emoji of ['💻', '⚖️', '🐉', '✨', '🎅', '🎀', '🧣', '🎄', '❄️']) assert.ok(badges.includes(emoji));
 for (const id of ['audio', 'profile-music', 'visit-count', 'vote-up', 'vote-down', 'share-profile']) assert.ok(html.includes(`id="${id}"`));
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length);
