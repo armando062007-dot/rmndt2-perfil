@@ -17,7 +17,7 @@ function prepare(sql) {
     },
   };
 }
-const mime = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', png: 'image/png', mp3: 'audio/mpeg', mp4: 'video/mp4', svg: 'image/svg+xml' };
+const mime = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', png: 'image/png', mp3: 'audio/mpeg', mp4: 'video/mp4', svg: 'image/svg+xml', woff2: 'font/woff2', ttf: 'font/ttf' };
 const env = {
   DB: { prepare, async batch(statements) {
     db.exec('BEGIN');

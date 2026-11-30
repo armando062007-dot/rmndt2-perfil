@@ -31,6 +31,12 @@ Esto no identifica personas ni dispositivos físicos con certeza. Borrar todo el
 
 ## Privacidad y publicación
 
+### Fuente de iconos navideños
+
+Los cuatro logros conservan los caracteres de laptop, balanza, dragón y destellos. Su aspecto navideño procede de una fuente local original con contornos vectoriales y tablas COLR/CPAL. Cada insignia es un único carácter, sin imágenes PNG/SVG, sin emojis superpuestos y sin fuentes descargadas desde servicios externos. Las fuentes emoji del dispositivo sirven de alternativa si no se carga la fuente personalizada.
+
+Los archivos WOFF2 y TTF ya están construidos y versionados; no hace falta Python para servir la web. Para reconstruirlos, instala las herramientas de `scripts/holiday-font-requirements.txt` en un entorno local y ejecuta `python scripts/build-holiday-font.py`. El argumento opcional `--preview` genera una hoja de revisión fuera de la carpeta publicada; esa hoja no se usa en la página. La clave del contador y los datos del alojamiento no intervienen en el proceso.
+
 ### Votos positivos y negativos
 
 Los botones ↑ y ↓ usan `/api/votes`. Una IP puede emitir un único voto entre las dos opciones. La decisión se comprueba en el servidor y una clave primaria evita duplicados incluso con solicitudes simultáneas: cambiar las cookies o el identificador de visita no habilita otro voto.

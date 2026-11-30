@@ -16,7 +16,7 @@ const secrets = [
 const failures = [];
 for (const path of paths) {
   if (forbidden.test(path)) { failures.push(`${path}: archivo privado o de ejecución`); continue; }
-  if (!/\.(?:m?js|json|sql|md|html|css|svg)$|(^|\/)\.gitignore$/.test(path)) continue;
+  if (!/\.(?:m?js|json|sql|md|html|css|svg|py|txt)$|(^|\/)\.gitignore$/.test(path)) continue;
   const content = readFileSync(path, 'utf8');
   if (secrets.some(pattern => pattern.test(content))) failures.push(`${path}: patrón de dato sensible; revisar sin mostrar el valor`);
 }

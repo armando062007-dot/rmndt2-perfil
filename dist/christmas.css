@@ -5,14 +5,14 @@
 .holiday .mascot-wrap{position:relative;isolation:isolate;width:100%}
 .holiday .mascot{position:relative;z-index:1;width:100%;filter:drop-shadow(0 10px 24px #031c22a3)}
 .mascot-halo{position:absolute;inset:6% -10% -1%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,#d4a45624 0%,#7abf9a12 45%,transparent 70%)}
-.holiday-hat{position:absolute;z-index:2;left:19%;top:-3%;width:59%;height:auto;stroke:none;transform:rotate(-14deg);filter:drop-shadow(0 3px 3px #061c1f55)}
 .mascot-star{position:absolute;z-index:2;left:0;top:29%;font-size:2rem;color:#f4cd82;text-shadow:0 0 20px #f5c77d66}
 .holiday .handle{font-size:.875rem;color:#b4c8bc;letter-spacing:.14em;margin-bottom:7px}
 .holiday h1{text-shadow:0 2px 20px #081b2266}
 .holiday .badges{background:#163b31c9;border-color:#d7ba7945;box-shadow:0 5px 16px #081b222b}
 .holiday .badges{gap:5px;padding:5px 9px;overflow:visible}
-/* One native Christmas emoji per badge: no layers, images or external fonts. */
-.holiday .badges .holiday-badge{display:inline-grid;place-items:center;width:36px;height:37px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:emoji;font-size:28px;line-height:1;vertical-align:middle;user-select:text}
+@font-face{font-family:"Nuruxion Holiday Icons";src:url("nuruxion-holiday-icons.woff2") format("woff2"),url("nuruxion-holiday-icons.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+2696,U+2728,U+1F409,U+1F4BB}
+/* Each badge is one original character in a self-hosted, vector-only color font. */
+.holiday .badges .holiday-badge{display:inline-grid;place-items:center;width:47px;height:48px;font-family:"Nuruxion Holiday Icons","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:normal;font-size:45px;font-weight:400;line-height:1;vertical-align:middle;user-select:text}
 .holiday .bio{color:#e3e9d9;line-height:1.55;margin-top:20px;max-width:34ch;font-size:clamp(16px,2vw,20px)}
 .holiday .social{gap:12px}
 .holiday .social a{position:relative;color:#f7e5be;border:1px solid #d8b36c40;background:#12362f73}
