@@ -6,7 +6,7 @@ import worker from '../worker/index.mjs';
 
 // Development only: isolated, disposable database; never uses hosted visitor data.
 const db = new DatabaseSync(':memory:');
-for (const file of ['0000_profile_visitors.sql', '0001_profile_votes.sql']) db.exec(readFileSync('drizzle/' + file, 'utf8'));
+for (const file of ['0000_profile_visitors.sql', '0001_profile_votes.sql', '0002_request_limits.sql']) db.exec(readFileSync('drizzle/' + file, 'utf8'));
 function prepare(sql) {
   let values = [];
   return {
@@ -28,8 +28,9 @@ const env = {
     const file = new URL(request.url).pathname.slice(1) || 'index.html';
     if (!/^[a-z0-9][a-z0-9._-]*$/i.test(file)) return new Response(null, { status: 404 });
     try {
-      readFileSync('dist/' + file);
-      return new Response(Readable.toWeb(createReadStream('dist/' + file)), { headers: { 'Content-Type': mime[file.split('.').at(-1)] || 'application/octet-stream' } });
+      const local = file === 'index.html' ? 'src/index.html' : 'dist/' + file;
+      readFileSync(local);
+      return new Response(Readable.toWeb(createReadStream(local)), { headers: { 'Content-Type': mime[file.split('.').at(-1)] || 'application/octet-stream' } });
     } catch { return new Response(null, { status: 404 }); }
   } },
 };

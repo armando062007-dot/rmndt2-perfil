@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 
-const html = readFileSync('dist/index.html', 'utf8');
+const html = readFileSync('src/index.html', 'utf8');
 const css = readFileSync('dist/christmas.css', 'utf8');
 const js = readFileSync('dist/profile.js', 'utf8');
 assert.match(html, /id="background-video"[^>]*data-src="background\.mp4"/);

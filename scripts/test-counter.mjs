@@ -5,6 +5,8 @@ import worker from '../worker/index.mjs';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec(readFileSync('drizzle/0000_profile_visitors.sql', 'utf8'));
+sqlite.exec(readFileSync('drizzle/0001_profile_votes.sql', 'utf8'));
+sqlite.exec(readFileSync('drizzle/0002_request_limits.sql', 'utf8'));
 function prepare(sql) {
   let args = [];
   return {
@@ -25,7 +27,7 @@ const env = {
   ASSETS: { fetch: () => new Response('existing asset') },
 };
 const request = (method = 'GET', headers = {}) => new Request('https://rmndt2.freeddns.org/api/visits', {
-  method, headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0', ...headers },
+  method, headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.99', 'User-Agent': 'Mozilla/5.0', ...headers },
 });
 assert.equal((await worker.fetch(request(), env)).status, 200);
 assert.equal((await (await worker.fetch(request(), env)).json()).total, 0);

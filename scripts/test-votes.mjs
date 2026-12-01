@@ -5,6 +5,7 @@ import worker from '../worker/index.mjs';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec(readFileSync('drizzle/0001_profile_votes.sql', 'utf8'));
+sqlite.exec(readFileSync('drizzle/0002_request_limits.sql', 'utf8'));
 function prepare(sql) {
   let args = [];
   return {

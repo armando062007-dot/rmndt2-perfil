@@ -13,11 +13,13 @@ node scripts/test-counter.mjs
 node scripts/test-votes.mjs
 node --check dist/profile.js
 node scripts/build-counter.mjs
+node scripts/test-security.mjs
+node scripts/test-holiday.mjs
 ```
 
 Para abrir una copia local con una base temporal aislada: `node scripts/preview.mjs`. El servidor escucha únicamente en `http://127.0.0.1:8847/`; los votos de prueba no modifican la página publicada.
 
-El contenido editable está en `dist/index.html`, `dist/style.css` y `dist/profile.js`. El código del contador está en `worker/index.mjs`; su esquema está en `drizzle/0000_profile_visitors.sql`. El build conserva los recursos del perfil y genera `dist/client` y `dist/server`.
+El contenido editable está en `src/index.html`, `dist/style.css` y `dist/profile.js`. El código del contador está en `worker/index.mjs`; sus esquemas están en `drizzle/`. El build conserva los recursos del perfil y genera `dist/client` y `dist/server`. El HTML se incorpora al Worker para entregar las cabeceras de seguridad incluso si el alojamiento no respeta `_headers` para recursos estáticos.
 
 El contador necesita un alojamiento compatible con Workers y D1, con los enlaces `ASSETS` y `DB`. GitHub almacena el código; GitHub Pages por sí solo no ejecuta este backend. El ID de base de datos del archivo generado es un marcador de ejemplo, no una credencial real. Las credenciales del alojamiento deben configurarse fuera del repositorio.
 

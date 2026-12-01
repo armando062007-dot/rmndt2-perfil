@@ -1,4 +1,15 @@
-const responseHeaders = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
+const profileDocument = null; // Replaced with the trusted HTML by build-counter.mjs.
+
+// Do not block the host's rotating inline security challenge. Script execution
+// needs a provider-managed nonce before a strict script-src can be enforced.
+const securityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; script-src-attr 'none'",
+};
+const responseHeaders = { ...securityHeaders, 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' };
 const cookieName = '__Host-rmndt2-visitor';
 const validVisitor = token => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token || '');
 
@@ -53,9 +64,9 @@ async function voteKey(db, ip) {
   return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function readVoteBody(request) {
+async function readJsonBody(request) {
   const reader = request.body?.getReader();
-  if (!reader) throw new Error('Invalid body');
+  if (!reader) return {}; // Empty visit requests remain backwards-compatible.
   let text = '', size = 0;
   const decoder = new TextDecoder();
   try {
@@ -70,7 +81,26 @@ async function readVoteBody(request) {
   } finally { reader.releaseLock(); }
 }
 
-async function handleVotes(request, env) {
+async function limitWrites(request, env) {
+  const ip = clientAddress(request);
+  if (!ip || !env.DB) return new Response(null, { status: 503, headers: responseHeaders });
+  // One atomic persistent bucket per HMAC address; no raw IPs or memory-only
+  // counters that could be bypassed by switching Worker instances.
+  const key = await voteKey(env.DB, ip);
+  const now = Math.floor(Date.now() / 1000);
+  await env.DB.prepare('DELETE FROM request_limits WHERE address_hash IN (SELECT address_hash FROM request_limits WHERE window_start < ? LIMIT 16)').bind(now - 86400).run();
+  const row = await env.DB.prepare(`INSERT INTO request_limits (address_hash, window_start, hits) VALUES (?, ?, 1)
+    ON CONFLICT(address_hash) DO UPDATE SET
+      hits = CASE WHEN window_start <= ? THEN 1 ELSE MIN(hits + 1, 31) END,
+      window_start = CASE WHEN window_start <= ? THEN excluded.window_start ELSE window_start END
+    RETURNING hits, window_start`).bind(key, now, now - 60, now - 60).first();
+  if (row.hits > 30) return Response.json({ error: 'Demasiadas solicitudes. Espera un momento.' }, {
+    status: 429, headers: { ...responseHeaders, 'Retry-After': String(Math.max(1, row.window_start + 60 - now)) },
+  });
+  return null;
+}
+
+async function handleVotes(request, env, data) {
   try {
     if (!env.DB) throw new Error('Unavailable');
     const epoch = counterEpoch(env);
@@ -79,12 +109,6 @@ async function handleVotes(request, env) {
     let added = null;
     if (request.method === 'POST') {
       if (!key) return Response.json({ error: 'No se pudo comprobar tu conexión. Inténtalo más tarde.' }, { status: 503, headers: responseHeaders });
-      let data;
-      try { data = await readVoteBody(request); }
-      catch { return Response.json({ error: 'Voto inválido' }, { status: 400, headers: responseHeaders }); }
-      if (!data || Object.keys(data).length !== 1 || !['up', 'down'].includes(data.vote)) {
-        return Response.json({ error: 'Voto inválido' }, { status: 400, headers: responseHeaders });
-      }
       const result = await env.DB.prepare('INSERT OR IGNORE INTO profile_votes (ip_hash, choice) VALUES (?, ?)').bind(key, data.vote).run();
       added = result.meta.changes === 1;
     }
@@ -104,18 +128,24 @@ async function handleVotes(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (profileDocument !== null && ['/', '/index.html'].includes(url.pathname)) {
+      if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { ...securityHeaders, Allow: 'GET, HEAD' } });
+      return new Response(request.method === 'HEAD' ? null : profileDocument, {
+        headers: { ...securityHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' },
+      });
+    }
     if (!['/api/visits', '/api/votes'].includes(url.pathname)) {
       const asset = await env.ASSETS.fetch(request);
       const type = url.pathname === '/nuruxion-holiday-icons.woff2' ? 'font/woff2' : url.pathname === '/nuruxion-holiday-icons.ttf' ? 'font/ttf' : null;
-      if (!type || !asset.ok) return asset;
       const headers = new Headers(asset.headers);
-      headers.set('Content-Type', type);
-      headers.set('X-Content-Type-Options', 'nosniff');
+      if (type && asset.ok) headers.set('Content-Type', type);
+      for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
       return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
     }
     if (!['GET', 'POST'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { ...responseHeaders, Allow: 'GET, POST' } });
     }
+    let data;
     if (request.method === 'POST') {
       if (Number(request.headers.get('Content-Length') || 0) > 1024) {
         return new Response(null, { status: 413, headers: responseHeaders });
@@ -125,11 +155,23 @@ export default {
       if ((origin && !allowed.has(origin)) || request.headers.get('Sec-Fetch-Site') === 'cross-site') {
         return new Response('{"error":"Solicitud no permitida"}', { status: 403, headers: responseHeaders });
       }
-      if (!request.headers.get('Content-Type')?.startsWith('application/json')) {
+      if (request.headers.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase() !== 'application/json') {
         return new Response(null, { status: 415, headers: responseHeaders });
       }
+      try { data = await readJsonBody(request); }
+      catch { return Response.json({ error: 'Solicitud inválida' }, { status: 400, headers: responseHeaders }); }
+      const isObject = data && typeof data === 'object' && !Array.isArray(data);
+      if (!isObject || (url.pathname === '/api/visits'
+        ? Object.keys(data).length !== 0
+        : Object.keys(data).length !== 1 || !Object.hasOwn(data, 'vote') || !['up', 'down'].includes(data.vote))) {
+        return Response.json({ error: 'Solicitud inválida' }, { status: 400, headers: responseHeaders });
+      }
+      try {
+        const limited = await limitWrites(request, env);
+        if (limited) return limited;
+      } catch { return new Response(null, { status: 503, headers: responseHeaders }); }
     }
-    if (url.pathname === '/api/votes') return handleVotes(request, env);
+    if (url.pathname === '/api/votes') return handleVotes(request, env, data);
     try {
       if (!env.DB) throw new Error('Missing DB');
       const epoch = counterEpoch(env);
